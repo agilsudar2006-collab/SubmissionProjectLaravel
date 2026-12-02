@@ -1,31 +1,111 @@
-<h1>Daftar Jurusan</h1>
+<!DOCTYPE html>
+<html lang="id">
 
-<a href="{{ route('jurusan.create') }}"> Tambah Jurusan</a>
+<head>
+    <meta charset="UTF-8">
+    <title>Data Jurusan</title>
 
-<br><br>
 
-<table border="1" cellpadding="6">
-    <tr>
-        <th>No</th>
-        <th>Kode</th>
-        <th>Nama Jurusan</th>
-        <th>Dibuat</th>
-        <th>Detail</th>
-    </tr>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            font-size: 13px;
+        }
 
-    @forelse ($jurusans as $j)
+        h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 13px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 8px;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            width: 48%;
+        }
+
+        a {
+            color: blue;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            margin-top: 12px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 7px;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Data Jurusan</h1>
+
+    <p>Daftar data jurusan yang tersimpan.</p>
+
+    @if (session('success'))
+    <div class="success">
+        {{ session('success') }}
+    </div>
+    @endif
+
+    <a href="{{ route('jurusan.create') }}"> Tambah Jurusan</a>
+
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Kode Jurusan</th>
+            <th>Nama Jurusan</th>
+            <th>Jenjang</th>
+            <th>Akreditasi</th>
+            <th>Keterangan</th>
+            <th>Waktu Dibuat</th>
+            <th>Aksi</th>
+        </tr>
+
+        @foreach ($jurusans as $jurusan)
         <tr>
             <td>{{ $loop->iteration }}</td>
-            <td>{{ $j->kode }}</td>
-            <td>{{ $j->nama }}</td>
-            <td>{{ $j->created_at->format('d-m-Y H:i') }}</td>
+            <td>{{ $jurusan->kode }}</td>
+            <td>{{ $jurusan->nama }}</td>
+            <td>{{ $jurusan->jenjang }}</td>
+            <td>{{ $jurusan->akreditasi }}</td>
+            <td>{{ $jurusan->keterangan }}</td>
+
             <td>
-                <a href="{{ url('jurusan/' . $j->id) }}">Detail</a>
+                {{ $jurusan->created_at?->format('d-m-Y H:i') }}
+            </td>
+
+            <td>
+                <a href="{{ route('jurusan.show', $jurusan->id) }}">Detail</a> |
+                <a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a>
             </td>
         </tr>
-    @empty
-        <tr>
-            <td colspan="5">Belum ada data.</td>
-        </tr>
-    @endforelse
-</table>
+        @endforeach
+    </table>
+
+    <p>Jumlah data jurusan: {{ $jurusans->count() }}</p>
+
+</body>
+
+</html>
