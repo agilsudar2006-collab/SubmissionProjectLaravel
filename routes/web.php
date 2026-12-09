@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\PeminjamanController;
 
 Route::get('/profil', [
     MahasiswaController::class,
@@ -65,3 +66,14 @@ Route::get('/jurusan/{id}/edit', [JurusanController::class, 'edit'])
 
 Route::put('/jurusan/{id}', [JurusanController::class, 'update'])
     ->name('jurusan.update');
+
+    // pertemuan ke 9
+Route::get('/', fn() => redirect('/inner'));
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
